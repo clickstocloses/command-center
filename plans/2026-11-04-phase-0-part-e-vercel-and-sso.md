@@ -155,9 +155,9 @@ Expected: `200` and `200`.
 
 ### Task 4: Cloud Supabase auth settings (Tom, in the dashboard)
 
-- [ ] **Step 1: Signups off.** https://supabase.com/dashboard/project/hblynaefpbskueyfghqj/auth/providers, open Email, turn off "Allow new users to sign up", keep Email enabled, save. (This is the per-project setting that matches local `[auth] enable_signup = false`. Do not turn off the Email provider itself; that disables login.)
-- [ ] **Step 2: Sign-in email shows the code.** https://supabase.com/dashboard/project/hblynaefpbskueyfghqj/auth/templates, Magic Link: subject `Your Command Center sign-in code`, body replaced with the contents of `supabase/templates/magic_link.html`, save.
-- [ ] **Step 3: URLs.** https://supabase.com/dashboard/project/hblynaefpbskueyfghqj/auth/url-configuration: Site URL `PROD_URL`, Redirect URLs add `PROD_URL/admin/auth/confirm` and `https://*-automated-agency-systems.vercel.app/admin/auth/confirm` (so preview deploys can log in too), save.
+- [x] **Step 1: Signups off.** https://supabase.com/dashboard/project/hblynaefpbskueyfghqj/auth/providers, open Email, turn off "Allow new users to sign up", keep Email enabled, save. (This is the per-project setting that matches local `[auth] enable_signup = false`. Do not turn off the Email provider itself; that disables login.)
+- [x] **Step 2: Sign-in email shows the code.** https://supabase.com/dashboard/project/hblynaefpbskueyfghqj/auth/templates, Magic Link: subject `Your Command Center sign-in code`, body replaced with the contents of `supabase/templates/magic_link.html`, save.
+- [x] **Step 3: URLs.** https://supabase.com/dashboard/project/hblynaefpbskueyfghqj/auth/url-configuration: Site URL `PROD_URL`, Redirect URLs add `PROD_URL/admin/auth/confirm` and `https://*-automated-agency-systems.vercel.app/admin/auth/confirm` (so preview deploys can log in too), save.
 - [ ] **Step 4: Log in online.** Open `PROD_URL/admin/login`, enter `tom@clickstocloses.com`. The code arrives in Tom's real inbox (Supabase's sender delivers to organization members). Enter it.
 
 Expected: the dashboard loads with "Owner", and the client list is empty (the cloud database has no fake clients; only real installs land there).
