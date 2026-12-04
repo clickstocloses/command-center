@@ -12,6 +12,8 @@ The full spec is in `docs/PRD.md`. Read it before starting any feature.
 
 **Stack:** Next.js (App Router, TypeScript) on Vercel · Supabase (Postgres, Auth, Storage, row-level security) · Inngest (background jobs) · Anthropic API · HighLevel API v2 via a Marketplace app (OAuth) · Fathom API · Firecrawl API.
 
+**Where the repo actually is (as of 2026-12-04):** the Next.js app shell, admin login (`/admin`), the database foundation, the HighLevel OAuth install (`src/lib/ghl/`) and the Custom Page SSO handshake (`/embed`, `src/lib/auth/embed-*`) exist, and `npm run check` passes. The app is online at **https://command-center-five-navy.vercel.app** (Vercel project `command-center`, team `automated-agency-systems`); cloud secrets live in Vercel env vars, never in the repo. `.env.local` points at the LOCAL Supabase stack for development. `supabase/` holds the migrations and seed, with RLS tests in `tests/rls/` that run against the local Docker stack. The cloud project is "Command Center" (ref `hblynaefpbskueyfghqj`); the four demo sub-accounts are installed there from production. `knowledge/` holds only `ghl-facts.md` so far. `generators/`, `context/` and `workflows/` don't exist yet. Plans live in `plans/`. Check that something exists before telling Tom to run it.
+
 ---
 
 ## Who you're working with
@@ -46,6 +48,8 @@ Probabilistic AI handles reasoning, and deterministic code handles execution. He
 ---
 
 ## Project structure
+
+This is the target layout. Create folders as the work calls for them, not as empty folders up front.
 
 ```
 .
@@ -162,6 +166,8 @@ Probabilistic AI handles reasoning, and deterministic code handles execution. He
 
 ## Commands
 
+Each one is a file in `.claude/commands/`.
+
 | Command | What it does |
 |---|---|
 | `/prime` | Read this file, `docs/PRD.md`, `context/` and open plans. Summarize where the project is and what's next |
@@ -170,17 +176,25 @@ Probabilistic AI handles reasoning, and deterministic code handles execution. He
 | `/port-skill [path in _import]` | Read an imported skill or project, then propose which generator it feeds and what goes into `knowledge/` vs code. Update `docs/skill-inventory.md`. Ask before porting |
 | `/new-generator [key]` | Scaffold `generators/<key>/` from the template and register it in `src/config/generators.ts` |
 | `/check` | Run `npm run check` and explain any failure in plain language |
-| `/ship` | Commit with a clear message on the current branch, push, and give Tom the Vercel preview link. Never pushes to `main` directly |
+| `/ship` | Commit with a clear message on the current branch, push, and give Tom the Vercel preview link (every push to a branch gets one; `main` deploys to production). Never pushes to `main` directly |
 
 ## Everyday scripts
 
 | Script | Use |
 |---|---|
-| `npm run dev` | Start the app locally at http://localhost:3000 |
+| `npm run up` | After a restart: starts Docker Desktop if needed, the local Supabase stack, then the dev server. Use this one |
+| `npm run dev` | Start only the app at http://localhost:3000 (Docker and `db:start` must already be running) |
 | `npm run check` | Type check, lint, unit tests, RLS tests. Must pass before any step is called done |
-| `npm run db:migrate` | Apply new migrations to the local Supabase |
-| `npm run db:reset` | Rebuild the local database from migrations and seed (local only) |
-| `npm run inngest` | Start the Inngest dev server to watch background jobs |
+| `npm run typecheck` / `npm run lint` / `npm run test` | The three parts of `check`, runnable alone |
+| `npx vitest run src/lib/text/dashes.test.ts` | Run a single test file (Vitest). Add `-t "name"` for one test |
+| `npm run build` | Production build. Run it before shipping anything that touches config or routing |
+| `npm run db:start` / `db:stop` / `db:status` | The local Supabase stack in Docker. Studio is at http://127.0.0.1:54323 |
+| `npm run db:reset` | Rebuild the local database from migrations and seed, local only |
+| `npm run db:migrate` | Apply new migrations to the local database without wiping it |
+| `npm run test:rls` | RLS tests against the local stack. `check` runs them too, and skips with a message if the stack is down |
+| `npm run inngest` | Start the Inngest dev server to watch background jobs (Part F, not yet) |
+
+Cloud schema changes: write the migration file, prove it locally, then apply the identical SQL to the cloud project through the Supabase connector's `apply_migration`, and rename its version row to match the file name. Never edit the cloud database by hand.
 
 ---
 
@@ -208,13 +222,16 @@ Don't rewrite a generator's README or a knowledge file wholesale without asking.
 
 **Phase:** 0, Foundation (see the PRD roadmap).
 
-**Done:** PRD, this file, skill inventory (`docs/skill-inventory.md`), GitHub repo `clickstocloses/command-center`, clickable mockup in Clicks to Closes branding.
+**Done:** PRD, this file, skill inventory (`docs/skill-inventory.md`), `.gitignore`, GitHub repo `clickstocloses/command-center`, Phase 0 plan, Part A of it (app shell: Next.js 16 with cache components on, brand tokens and fonts, Vitest, `npm run check`, slash commands, first validator `findDashes`). A clickable mockup in Clicks to Closes branding exists outside this repo; ask Tom for it before building UI from scratch.
 
-**Next up:**
-1. Port the Phase 1 rows in `docs/skill-inventory.md` (`/port-skill` on each)
-2. Create the Supabase project, Vercel project and Inngest app, and connect them to the GitHub repo
-3. Register the HighLevel Marketplace app (OAuth plus Custom Page plus Shared Secret)
-4. SSO handshake end to end on a test sub-account
+Part B is done too: Supabase project, six foundation tables, RLS tests (see `docs/decisions/2026-10-22-database-trust-model.md`). Part C is done: admin login with email and one-time code, staff allowlist, permissions checklist, audit log, proxy. Locally, codes arrive in Mailpit at http://127.0.0.1:54324.
+
+Part D is done (2026-11-04): the Marketplace app "Command Center" (private, draft, app id in `.env.local`) with 14 scopes, the OAuth install flow, encrypted token storage and `ghlFetch`. Agency installs return an agency token; see the Part D plan's Decisions and `knowledge/ghl-facts.md`. Four demo sub-accounts are installed locally. The app runs only on Tom's Mac until Part F.
+
+**Next up** (Phase 0 plan parts, in order):
+1. Part E: Custom Page SSO handshake end to end on a test sub-account
+2. Part F: Inngest, usage metering, Vercel project and preview deploys
+3. In parallel, port the Phase 1 rows in `docs/skill-inventory.md` (`/port-skill` on each)
 
 ## Maintain this file
 
