@@ -167,8 +167,8 @@ Expected: the dashboard loads with "Owner", and the client list is empty (the cl
 
 ### Task 5: Tell HighLevel the production URL (Claude drives the browser, Tom logged in)
 
-- [ ] **Step 1: Second redirect URL.** Portal, Command Center, Advanced Settings, Auth (`https://marketplace.gohighlevel.com/app-settings/6adbaef517cfbe55659d0934/version/6adbaef517cfbe55659d0934/advanced/auth`): under Redirect URLs add `PROD_URL/api/oauth/callback`, keep the localhost one, Save. Reload and confirm both are listed.
-- [ ] **Step 2: Custom Page live URL.** Portal, Command Center, Modules, Custom Pages, the page with id `6adbb028b2f372a738f49bf1`: Live URL `PROD_URL/embed`, Testing URL stays `http://localhost:3000/embed`, Save. Note the exact field names in `knowledge/ghl-facts.md`.
+- [x] **Step 1: Second redirect URL.** Portal, Command Center, Advanced Settings, Auth (`https://marketplace.gohighlevel.com/app-settings/6adbaef517cfbe55659d0934/version/6adbaef517cfbe55659d0934/advanced/auth`): under Redirect URLs add `PROD_URL/api/oauth/callback`, keep the localhost one, Save. Reload and confirm both are listed.
+- [x] **Step 2: Custom Page live URL.** Portal, Command Center, Modules, Custom Pages, the page with id `6adbb028b2f372a738f49bf1`: Live URL `PROD_URL/embed`, Testing URL stays `http://localhost:3000/embed`, Save. Note the exact field names in `knowledge/ghl-facts.md`.
 
 **Tom can test by:** nothing yet; Task 6 proves it.
 
