@@ -855,11 +855,11 @@ curl -s -o /dev/null -w "%{http_code}\n" -X POST PROD_URL/api/embed/session -H '
 
 Expected: `401`.
 
-- [ ] **Step 2: Tom opens the menu item.** In HighLevel, switch into "Demo Onboarding" (or any demo sub-account from Task 6), click "Command Center" in the left menu.
+- [x] **Step 2: Tom opens the menu item.** (Done 2026-12-04 in Chrome on "Demo Onboarding": welcome screen, client name, "Onboarding not started" chip. No "Staff view" line: Tom's HighLevel login email is not the staff email, see the note after Step 3.) In HighLevel, switch into "Demo Onboarding" (or any demo sub-account from Task 6), click "Command Center" in the left menu.
 
 Expected: the page loads inside HighLevel, the chip says "Onboarding not started", the heading says "Welcome, Tom", and the panel names the sub-account. Since Tom's email is on the staff list, the small "Staff view" line shows too.
 
-- [ ] **Step 3: Check the trail** through the Supabase connector on the cloud project:
+- [x] **Step 3: Check the trail** through the Supabase connector on the cloud project:
 
 ```sql
 select cu.name, cu.email, cu.role, cu.last_seen_at, c.name as client
@@ -869,6 +869,8 @@ select action, actor_id, created_at from public.audit_log where action = 'client
 ```
 
 Expected: one `client_users` row for Tom under that client, one `client.sso` audit row.
+
+Trail checked 2026-12-04 through the dashboard SQL editor: one `client_users` row for Demo Onboarding (role admin, type agency, last_seen_at set), one `client.sso` audit row with `is_staff: false`. Open item: `isStaff` matches the HighLevel user's login email against `staff.email`, and Tom's HighLevel login is a different address from his staff email, so staff get the client view inside HighLevel. Options for later: a second staff row for that address (also lets it into the admin app), or a `ghl_user_id` column on `staff`. Tom decides; not needed for Phase 0.
 
 - [ ] **Step 4: Safari.** Tom repeats Step 2 in Safari. Expected: identical, because nothing depends on cookies.
 
