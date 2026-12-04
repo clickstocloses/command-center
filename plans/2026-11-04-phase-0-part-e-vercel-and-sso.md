@@ -174,11 +174,11 @@ Expected: the dashboard loads with "Owner", and the client list is empty (the cl
 
 ### Task 6: Install from production
 
-- [ ] **Step 1:** Tom opens `PROD_URL/api/oauth/install` in his HighLevel-logged-in browser, picks the same demo sub-accounts, approves.
+- [x] **Step 1:** Tom opens `PROD_URL/api/oauth/install` in his HighLevel-logged-in browser, picks the same demo sub-accounts, approves.
 
 Expected: `PROD_URL/install/done` lists the sub-accounts. `PROD_URL/admin` lists them as clients.
 
-- [ ] **Step 2: Verify the cloud rows, tokens stay hidden.** Run through the Supabase connector's `execute_sql` on project `hblynaefpbskueyfghqj`:
+- [x] **Step 2: Verify the cloud rows, tokens stay hidden.** Run through the Supabase connector's `execute_sql` on project `hblynaefpbskueyfghqj`:
 
 ```sql
 select c.name, c.status, i.token_source, i.token_expires_at > now() as token_live
@@ -188,13 +188,15 @@ order by c.name;
 
 Expected: one row per demo sub-account, `token_source = 'agency'`, `token_live = true`.
 
-- [ ] **Step 3: Commit the env example change and update CLAUDE.md** ("Where the repo actually is": the app is online at `PROD_URL`; the Commands table's `/ship` note now has a real preview). Commit on `feat/part-e-vercel-sso`.
+- [x] **Step 3: Commit the env example change and update CLAUDE.md** ("Where the repo actually is": the app is online at `PROD_URL`; the Commands table's `/ship` note now has a real preview). Commit on `feat/part-e-vercel-sso`.
 
 ```bash
 git add .env.example CLAUDE.md && git commit -m "Record the Vercel production URL and the embed session secret name" && git push -u origin feat/part-e-vercel-sso
 ```
 
 **Tom can test by:** the admin dashboard at `PROD_URL/admin` shows the demo sub-accounts.
+
+Done 2026-12-04: the four demo sub-accounts had to be uninstalled in HighLevel first (the chooser's "Installed" tab is read-only), then installed from production. Cloud check: 4 installs, `token_source = 'agency'`, `token_live = true`, encrypted tokens (`v1.` prefix), 4 `ghl.install` audit rows, 1 `ghl_agency_tokens` row. Verified through the dashboard SQL editor because the Supabase connector was not connected.
 
 ## Part 2: the handshake
 
@@ -870,7 +872,7 @@ Expected: one `client_users` row for Tom under that client, one `client.sso` aud
 
 - [ ] **Step 4: Safari.** Tom repeats Step 2 in Safari. Expected: identical, because nothing depends on cookies.
 
-- [ ] **Step 5: Not installed.** Tom switches to a sub-account that does not have the app and types the Custom Page URL by hand if the menu item is absent. Expected: either no menu item (HighLevel hides it) or the "isn't set up on this account yet" message. Either is correct.
+- [x] **Step 5: Not installed.** (Proven 2026-12-04 on "Tidewater Grind Demo": menu item present, app shows the "isn't set up on this account yet" message.) Tom switches to a sub-account that does not have the app and types the Custom Page URL by hand if the menu item is absent. Expected: either no menu item (HighLevel hides it) or the "isn't set up on this account yet" message. Either is correct.
 
 - [ ] **Step 6: Close out.** Mark this plan Done. Update `CLAUDE.md`: Part E done, the app's production URL, `/ship` now hands back real preview links, "Next up" becomes Part F then the Phase 1 ports. Commit on a small branch and merge.
 

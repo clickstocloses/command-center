@@ -12,7 +12,7 @@ The full spec is in `docs/PRD.md`. Read it before starting any feature.
 
 **Stack:** Next.js (App Router, TypeScript) on Vercel · Supabase (Postgres, Auth, Storage, row-level security) · Inngest (background jobs) · Anthropic API · HighLevel API v2 via a Marketplace app (OAuth) · Fathom API · Firecrawl API.
 
-**Where the repo actually is (as of 2026-11-04):** the Next.js app shell, admin login (`/admin`), the database foundation and the HighLevel OAuth install (`src/lib/ghl/`) exist, and `npm run check` passes. `.env.local` points at the LOCAL Supabase stack for development; cloud keys sit in it commented with a `CLOUD_` prefix until Vercel is set up. `supabase/` holds the migrations and seed, with RLS tests in `tests/rls/` that run against the local Docker stack. The cloud project is "Command Center" (ref `hblynaefpbskueyfghqj`). `knowledge/` holds only `ghl-facts.md` so far. `generators/`, `context/` and `workflows/` don't exist yet. Plans live in `plans/`. Check that something exists before telling Tom to run it.
+**Where the repo actually is (as of 2026-12-04):** the Next.js app shell, admin login (`/admin`), the database foundation, the HighLevel OAuth install (`src/lib/ghl/`) and the Custom Page SSO handshake (`/embed`, `src/lib/auth/embed-*`) exist, and `npm run check` passes. The app is online at **https://command-center-five-navy.vercel.app** (Vercel project `command-center`, team `automated-agency-systems`); cloud secrets live in Vercel env vars, never in the repo. `.env.local` points at the LOCAL Supabase stack for development. `supabase/` holds the migrations and seed, with RLS tests in `tests/rls/` that run against the local Docker stack. The cloud project is "Command Center" (ref `hblynaefpbskueyfghqj`); the four demo sub-accounts are installed there from production. `knowledge/` holds only `ghl-facts.md` so far. `generators/`, `context/` and `workflows/` don't exist yet. Plans live in `plans/`. Check that something exists before telling Tom to run it.
 
 ---
 
@@ -176,7 +176,7 @@ Each one is a file in `.claude/commands/`.
 | `/port-skill [path in _import]` | Read an imported skill or project, then propose which generator it feeds and what goes into `knowledge/` vs code. Update `docs/skill-inventory.md`. Ask before porting |
 | `/new-generator [key]` | Scaffold `generators/<key>/` from the template and register it in `src/config/generators.ts` |
 | `/check` | Run `npm run check` and explain any failure in plain language |
-| `/ship` | Commit with a clear message on the current branch, push, and give Tom the Vercel preview link. Never pushes to `main` directly |
+| `/ship` | Commit with a clear message on the current branch, push, and give Tom the Vercel preview link (every push to a branch gets one; `main` deploys to production). Never pushes to `main` directly |
 
 ## Everyday scripts
 
