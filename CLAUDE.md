@@ -226,12 +226,14 @@ Don't rewrite a generator's README or a knowledge file wholesale without asking.
 
 Part B is done too: Supabase project, six foundation tables, RLS tests (see `docs/decisions/2026-10-22-database-trust-model.md`). Part C is done: admin login with email and one-time code, staff allowlist, permissions checklist, audit log, proxy. Locally, codes arrive in Mailpit at http://127.0.0.1:54324.
 
-Part D is done (2026-11-04): the Marketplace app "Command Center" (private, draft, app id in `.env.local`) with 14 scopes, the OAuth install flow, encrypted token storage and `ghlFetch`. Agency installs return an agency token; see the Part D plan's Decisions and `knowledge/ghl-facts.md`. Four demo sub-accounts are installed locally. The app runs only on Tom's Mac until Part F.
+Part D is done (2026-11-04): the Marketplace app "Command Center" (private, draft, app id in `.env.local`) with 14 scopes, the OAuth install flow, encrypted token storage and `ghlFetch`. Agency installs return an agency token; see the Part D plan's Decisions and `knowledge/ghl-facts.md`.
+
+Part E is done (2026-12-04, PR #1): the app is live at https://command-center-five-navy.vercel.app (Vercel project `command-center`, `main` deploys to production, every branch push gets a preview). Cloud Supabase auth is configured for the 6-digit code login. The Custom Page SSO handshake works end to end: HighLevel's encrypted payload is decrypted in `src/lib/ghl/sso.ts`, the sub-account is matched to its install, and the embed keeps a short-lived in-memory session (no cookies, `docs/decisions/2026-11-04-embed-session-token.md`). The four demo sub-accounts are installed from production. Known gap: staff are recognized inside HighLevel only when their HighLevel login email matches `staff.email`.
 
 **Next up** (Phase 0 plan parts, in order):
-1. Part E: Custom Page SSO handshake end to end on a test sub-account
-2. Part F: Inngest, usage metering, Vercel project and preview deploys
-3. In parallel, port the Phase 1 rows in `docs/skill-inventory.md` (`/port-skill` on each)
+1. Part F: Inngest, usage metering, and the Anthropic client wrapper
+2. In parallel, port the Phase 1 rows in `docs/skill-inventory.md` (`/port-skill` on each)
+3. Decide how staff are recognized inside HighLevel (second staff row, or a HighLevel user id on `staff`)
 
 ## Maintain this file
 
