@@ -8,7 +8,7 @@
 
 **Tech Stack:** Vercel CLI, Next.js 16 route handlers and client components, Node `crypto` (AES-256-CBC with OpenSSL key derivation to match CryptoJS, HMAC-SHA256 for session tokens), Supabase secret client, Vitest.
 
-**Status:** In progress. Part 2 (Tasks 7 to 11, the handshake code) done 2026-11-04 on `feat/part-e-vercel-sso`, proven locally with curl and the RLS suite. Part 1 (going online) and Part 3 (end to end) wait on Tom: Vercel CLI upgrade and the foundation merge to `main`.
+**Status:** Done 2026-12-04, except Task 12 Step 4 (Safari check, Tom). Shipped to production in PR #1 (merge c54d727). Open item from the end-to-end test: staff detection inside HighLevel matches the HighLevel login email against `staff.email` (see Task 12 Step 3 note).
 
 ---
 
@@ -53,13 +53,13 @@ knowledge/ghl-facts.md                           Custom Page SSO section filled 
 
 ### Task 1: Merge the foundation to `main`
 
-- [ ] **Step 1: Open the pull request.** Tom opens this in a browser, titles it "Phase 0 foundation: app shell, database, admin login, HighLevel install", and merges it:
+- [x] **Step 1: Open the pull request.** (Folded into PR #1 on 2026-12-04, which carried both branches.) Tom opens this in a browser, titles it "Phase 0 foundation: app shell, database, admin login, HighLevel install", and merges it:
 
 ```
 https://github.com/clickstocloses/command-center/compare/main...feat/app-scaffold
 ```
 
-- [ ] **Step 2: Sync locally and start the next branch.**
+- [x] **Step 2: Sync locally and start the next branch.** (Branch was started from the scaffold branch instead; same result.)
 
 ```bash
 git checkout main && git pull && git checkout -b feat/part-e-vercel-sso
@@ -847,7 +847,7 @@ git add docs/decisions knowledge/ghl-facts.md && git commit -m "Record the embed
 
 ### Task 12: End to end inside HighLevel
 
-- [ ] **Step 1: Ship to production.** Open the pull request for `feat/part-e-vercel-sso`, Tom merges it, Vercel deploys `main`. Confirm with:
+- [x] **Step 1: Ship to production.** (PR #1 merged 2026-12-04 by Claude in the browser at Tom's request; 2 Vercel checks green.) Open the pull request for `feat/part-e-vercel-sso`, Tom merges it, Vercel deploys `main`. Confirm with:
 
 ```bash
 curl -s -o /dev/null -w "%{http_code}\n" -X POST PROD_URL/api/embed/session -H 'Content-Type: application/json' -d '{"payload":"garbage"}'
@@ -876,7 +876,7 @@ Trail checked 2026-12-04 through the dashboard SQL editor: one `client_users` ro
 
 - [x] **Step 5: Not installed.** (Proven 2026-12-04 on "Tidewater Grind Demo": menu item present, app shows the "isn't set up on this account yet" message.) Tom switches to a sub-account that does not have the app and types the Custom Page URL by hand if the menu item is absent. Expected: either no menu item (HighLevel hides it) or the "isn't set up on this account yet" message. Either is correct.
 
-- [ ] **Step 6: Close out.** Mark this plan Done. Update `CLAUDE.md`: Part E done, the app's production URL, `/ship` now hands back real preview links, "Next up" becomes Part F then the Phase 1 ports. Commit on a small branch and merge.
+- [x] **Step 6: Close out.** Mark this plan Done. Update `CLAUDE.md`: Part E done, the app's production URL, `/ship` now hands back real preview links, "Next up" becomes Part F then the Phase 1 ports. Commit on a small branch and merge.
 
 **Tom can test by:** Step 2. That is the Phase 0 roadmap's "done when" line, minus usage metering, which is Part F.
 
