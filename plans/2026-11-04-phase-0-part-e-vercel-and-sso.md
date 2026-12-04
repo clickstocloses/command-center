@@ -156,6 +156,7 @@ Expected: `200` and `200`.
 ### Task 4: Cloud Supabase auth settings (Tom, in the dashboard)
 
 - [x] **Step 1: Signups off.** https://supabase.com/dashboard/project/hblynaefpbskueyfghqj/auth/providers, open Email, turn off "Allow new users to sign up", keep Email enabled, save. (This is the per-project setting that matches local `[auth] enable_signup = false`. Do not turn off the Email provider itself; that disables login.)
+- [x] **Step 1b: Email OTP length = 6** (same Email provider panel). Added 2026-12-04: the cloud project defaulted to 8 digits, so the email showed an 8-digit code, the 6-digit form could not submit it, and Supabase answered `otp_expired` ("token has expired or is invalid") within seconds of sending. Local `config.toml` has `otp_length = 6`; the cloud must match.
 - [x] **Step 2: Sign-in email shows the code.** https://supabase.com/dashboard/project/hblynaefpbskueyfghqj/auth/templates, Magic Link: subject `Your Command Center sign-in code`, body replaced with the contents of `supabase/templates/magic_link.html`, save.
 - [x] **Step 3: URLs.** https://supabase.com/dashboard/project/hblynaefpbskueyfghqj/auth/url-configuration: Site URL `PROD_URL`, Redirect URLs add `PROD_URL/admin/auth/confirm` and `https://*-automated-agency-systems.vercel.app/admin/auth/confirm` (so preview deploys can log in too), save.
 - [ ] **Step 4: Log in online.** Open `PROD_URL/admin/login`, enter `tom@clickstocloses.com`. The code arrives in Tom's real inbox (Supabase's sender delivers to organization members). Enter it.

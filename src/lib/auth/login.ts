@@ -93,6 +93,8 @@ export async function verifyLoginCode(emailInput: string, codeInput: string): Pr
   const { data, error } = await user.auth.verifyOtp({ email, token: code, type: "email" });
 
   if (error || !data.user) {
+    // Code only, never the email: enough to tell otp_expired from a config mismatch in the logs.
+    console.error("verifyLoginCode: verifyOtp failed", error?.code ?? "no_user");
     return { ok: false, message: "That code didn't work. Check it, or request a new one." };
   }
 
